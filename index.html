@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Predictor · Objetivos</title>
+
+
+
+    <link rel="icon" href="Logo-predictor.svg" type="image/svg+xml">
+
+
+    <!-- Importar SweetAlert2 desde CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <!-- Vinculando tu archivo CSS -->
+    <link rel="stylesheet" href="styles/style.css?v=02092025">
+</head>
+<body>
+
+
+
+  <section id="seccion_form">
+    <div class="stage">
+      <!-- Elementos de fondo animados -->
+      <div class="animated-background">
+        <!-- Gráficos flotantes -->
+        <div class="floating-chart chart-1">
+          <svg viewBox="0 0 100 60" class="chart-svg">
+            <polyline points="10,50 25,35 40,40 55,25 70,30 85,15" 
+                     stroke="#10b981" stroke-width="2" fill="none" opacity="0.6"/>
+            <circle cx="10" cy="50" r="2" fill="#10b981"/>
+            <circle cx="25" cy="35" r="2" fill="#10b981"/>
+            <circle cx="40" cy="40" r="2" fill="#10b981"/>
+            <circle cx="55" cy="25" r="2" fill="#10b981"/>
+            <circle cx="70" cy="30" r="2" fill="#10b981"/>
+            <circle cx="85" cy="15" r="2" fill="#10b981"/>
+          </svg>
+        </div>
+        
+        <div class="floating-chart chart-2">
+          <svg viewBox="0 0 100 60" class="chart-svg">
+            <polyline points="10,45 30,30 50,35 70,20 90,25" 
+                     stroke="#34d399" stroke-width="2" fill="none" opacity="0.5"/>
+            <circle cx="10" cy="45" r="2" fill="#34d399"/>
+            <circle cx="30" cy="30" r="2" fill="#34d399"/>
+            <circle cx="50" cy="35" r="2" fill="#34d399"/>
+            <circle cx="70" cy="20" r="2" fill="#34d399"/>
+            <circle cx="90" cy="25" r="2" fill="#34d399"/>
+          </svg>
+        </div>
+        
+        <!-- Números flotantes de métricas -->
+        <div class="floating-metric metric-1">85%</div>
+        <div class="floating-metric metric-2">σ = 2.3</div>
+        <div class="floating-metric metric-3">μ = 45.2</div>
+        <div class="floating-metric metric-4">R² = 0.94</div>
+        
+        <!-- Líneas de tendencia -->
+        <div class="trend-line trend-1"></div>
+        <div class="trend-line trend-2"></div>
+        <div class="trend-line trend-3"></div>
+        
+        <!-- Puntos de datos flotantes -->
+        <div class="data-point point-1"></div>
+        <div class="data-point point-2"></div>
+        <div class="data-point point-3"></div>
+        <div class="data-point point-4"></div>
+        <div class="data-point point-5"></div>
+        <div class="data-point point-6"></div>
+        
+        <!-- Barras de histograma -->
+        <div class="histogram-bar bar-1"></div>
+        <div class="histogram-bar bar-2"></div>
+        <div class="histogram-bar bar-3"></div>
+        <div class="histogram-bar bar-4"></div>
+        <div class="histogram-bar bar-5"></div>
+      </div>
+    </div>
+
+      <div class="card card--center" id="chooser">
+      <div class="card__header"><img class="logo" src="Logo-predictor.svg" alt="Predictor"></div>
+
+      <p id="subtitle">
+        Ingresa tus datos y predice el próximo valor con la ayuda de la estadística
+        <span class="tooltip" id="tooltipBtn">
+          ¿Cómo funciona?
+          <i class="fa-solid fa-circle-question"></i>
+        </span>
+      </p>
+
+      <!-- Modal -->
+     <div id="tooltipModal" class="modal">
+        <div class="modal-content">
+          <span class="close">&times;</span>
+          <h2>¿Cómo funciona la predicción?</h2>
+          
+          <p>
+            La predicción se basa en matemáticas y probabilidad, siguiendo la <strong>distribución normal</strong> de Gauss.
+          </p>
+
+          <div style="text-align: center; margin: 10px 0;">
+            <img src="distribucion.png" id="distribucion" alt="Distribución normal" style="max-width: 100%; height: auto; border-radius: 8px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);">
+          </div>
+
+          <p>
+            A partir de los datos ingresados, se calcula la <strong>desviación estándar</strong> (qué tan dispersos están los datos respecto del promedio). Luego se crea un <strong>canal de predicción</strong> donde:
+          </p>
+
+          <ul>
+            <li><strong>Centro:</strong> la media (promedio) de los datos.</li>
+            <li><strong>Techo:</strong> media + 1 desviación estándar.</li>
+            <li><strong>Piso:</strong> media - 1 desviación estándar.</li>
+          </ul>
+
+          <p>
+            Según la regla de Gauss, el <strong>68.2% de los datos</strong> cae dentro de ± 1 desviación estándar, lo que nos permite estimar basandonos en la probabilidad, el valor del próximo dato.
+          </p>
+        </div>
+      </div>
+
+
+
+      <form class="form" onsubmit="return false;">
+         <div class="form__row">
+            <div>
+              <label>¿Los datos que tienes son todos los que exiten o una muestra?</label>
+              <select id="tipo_dato" class="control">
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="muestra">Muestra</option>
+                <option value="poblacion">Todos (Poblacionales)</option>
+
+              </select>
+            </div>
+          </div>
+
+
+          <div class="form__row">
+            <div>
+              <label>¿Cuál es la temporalidad de tus datos?</label>
+              <select id="goalFrequency" class="control">
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="día">Diaria</option>
+                <option value="semana">Semanal</option>
+                <option value="quincena">Quincenal</option>
+                <option value="mes">Mensual</option>
+                <option value="trimestre">Trimestral</option>
+                <option value="cuatrimestre">Cuatrimestral</option>
+                <option value="semestre">Semestral</option>
+                <option value="año">Anual</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Contenedor dinámico -->
+          <div id="dynamicFields"></div>
+
+          <!-- Botón para agregar más filas -->
+          <div class="add-row-container">
+            <button type="button" id="addRowBtn" style="display:none;">Agregar fila</button>
+          </div>
+
+
+
+      </form>
+
+      <button class="btn" id="continueBtn" disabled>Continuar</button>
+    </div>
+
+
+
+    
+
+  </section>
+  
+
+
+  <div id="resultados">
+
+      <div id="texto_resultados">
+        <div class="card_r">
+          <h4>El Promedio de tus datos es:</h4>
+          <p id="prom"></p>
+          <img src="Logo-predictor.svg"  class="logo_result" alt="logo">
+        </div>
+        <div class="card_r">
+          <h4>La Desviación típica de tus datos respecto al promedio es de:</h4>
+          <p id="desv"></p>
+          <img src="Logo-predictor.svg"  class="logo_result" alt="logo">
+        </div>
+        <div class="card_r">
+          <h4>Máximo normal aceptable para próximo valor:</h4>   
+          <p id="1desv"></p>  
+          <img src="Logo-predictor.svg"  class="logo_result" alt="logo">     
+        </div>
+        <div class="card_r">
+          <h4>Mínimo normal aceptable para próximo valor:</h4> 
+          <p id="-1desv"></p>
+          <img src="Logo-predictor.svg"  class="logo_result" alt="logo">
+        </div>
+
+      </div>
+     
+
+      <div id="graficos_resultados">
+        <div id="contenedor_canva">
+           <canvas id="grafico"></canvas>
+          <img src="Logo-predictor.svg"  class="logo_result" alt="logo">
+        </div>
+       
+      </div>
+  </div>
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+  <script src="scripts/script.js"></script>
+</body>
+</html>
